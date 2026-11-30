@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { FaGithub, FaLinkedinIn, FaXTwitter, FaYoutube } from "react-icons/fa6";
+import { FaGithub, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
+import { projectsCopy } from "@/content/projects";
 import { LanguageToggle } from "@/components/ui/LanguageToggle";
+import { SiteFooter } from "@/components/site/SiteFooter";
 import { LocalizedSkipLink } from "@/components/ui/LocalizedSkipLink";
 import {
   elevateRegistryUrl,
@@ -16,7 +18,7 @@ type MarketingPageProps =
   | { type: "about" }
   | { type: "service"; slug: ServiceSlug };
 
-function MarketingHeader() {
+export function MarketingHeader() {
   const { language } = useLanguage();
   const t = marketingPages[language];
   const root = `/${language}`;
@@ -32,9 +34,10 @@ function MarketingHeader() {
         <strong>ENCOMM</strong>
       </Link>
       <nav aria-label={t.chrome.navLabel}>
+        <Link href={`${root}/architect`}>ARCHITECT</Link>
         <Link href={root}>{t.chrome.home}</Link>
         <Link href={`${root}/about`}>{t.chrome.about}</Link>
-        <Link href={`${root}#projects`}>{t.chrome.work}</Link>
+        <Link href={`${root}/projects`}>{projectsCopy[language].sitemap.projects}</Link>
       </nav>
       <div>
         <LanguageToggle />
@@ -43,66 +46,6 @@ function MarketingHeader() {
         </a>
       </div>
     </header>
-  );
-}
-
-function MarketingFooter() {
-  const { language } = useLanguage();
-  const t = marketingPages[language];
-  const root = `/${language}`;
-
-  return (
-    <footer className="marketing-footer">
-      <div className="marketing-footer-lead">
-        <div>
-          <span>{language === "el" ? "ENCOMM / ΕΠΙΧΕΙΡΗΣΙΑΚΟ AI" : "ENCOMM / ENTERPRISE AI"}</span>
-          <h2>{t.chrome.footerLine}</h2>
-        </div>
-        <a href="mailto:info@encomm.ai">{t.chrome.contact}<span>↗</span></a>
-      </div>
-      <div className="marketing-footer-grid">
-        <div className="marketing-footer-identity">
-          <Link className="marketing-brand" href={root}>
-            <img src="/encomm-logo-opt.webp" alt="" width="40" height="28" />
-            <strong>ENCOMM</strong>
-          </Link>
-          <p>⌖ {t.chrome.registeredOffice}</p>
-          <small>{t.chrome.registration}</small>
-        </div>
-        <div>
-          <span>{t.chrome.services}</span>
-          {serviceSlugs.map((slug) => (
-            <Link href={`${root}/services/${slug}`} key={slug}>
-              {t.services[slug].eyebrow}
-            </Link>
-          ))}
-        </div>
-        <div>
-          <span>{t.chrome.support}</span>
-          <a href="mailto:info@encomm.ai">info@encomm.ai</a>
-          <Link href={`${root}/about`}>{t.chrome.about}</Link>
-          <Link href={`${root}#projects`}>{t.chrome.work}</Link>
-          <Link href={`${root}/privacy`}>{t.chrome.privacy}</Link>
-          <Link href={`${root}/terms`}>{t.chrome.terms}</Link>
-          <Link href={`${root}/cookies`}>{t.chrome.cookies}</Link>
-        </div>
-        <a className="marketing-elevate-link" href={elevateRegistryUrl} target="_blank" rel="noreferrer">
-          <i>EG</i>
-          <span><small>{t.chrome.registry}</small><strong>{t.chrome.registryTitle}</strong></span>
-          <b aria-hidden="true">↗</b>
-        </a>
-      </div>
-      <div className="marketing-footer-bottom">
-        <span>{language === "el" ? "© 2026 ENCOMM · Με την υπογραφή της ENCOMM" : "© 2026 ENCOMM · Powered by ENCOMM"}</span>
-        <div>
-          <a href="https://github.com/Encomm-Tensor-Intelligence" target="_blank" rel="noreferrer" aria-label="GitHub"><FaGithub /></a>
-          <span aria-disabled="true" aria-label="LinkedIn"><FaLinkedinIn /></span>
-          <span aria-disabled="true" aria-label="X"><FaXTwitter /></span>
-          <span aria-disabled="true" aria-label="YouTube"><FaYoutube /></span>
-        </div>
-      </div>
-      <div className="marketing-footer-word" aria-hidden="true">ENCOMM</div>
-    </footer>
   );
 }
 
@@ -369,7 +312,7 @@ export function MarketingPage(props: MarketingPageProps) {
       <LocalizedSkipLink />
       <MarketingHeader />
       {props.type === "about" ? <AboutPage /> : <ServicePage slug={props.slug} />}
-      <MarketingFooter />
+      <SiteFooter />
     </main>
   );
 }

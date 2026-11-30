@@ -9,7 +9,7 @@ import {
   legalReferenceLinks,
   type LegalType,
 } from "@/content/legal-content";
-import { company } from "@/content/company";
+import { SiteFooter } from "@/components/site/SiteFooter";
 import { useLanguage } from "@/lib/i18n";
 
 export function LegalContent({ type }: { type: LegalType }) {
@@ -114,30 +114,7 @@ export function LegalContent({ type }: { type: LegalType }) {
         </div>
       </section>
 
-      <footer className="legal-footer">
-        <div>
-          <Link className="legal-brand" href={root}>
-            <img src="/encomm-logo-opt.webp" alt="" width="40" height="28" />
-            <strong>ENCOMM</strong>
-          </Link>
-          <p>⌖ {language === "el" ? company.addressEl : company.addressEn}</p>
-          <p>
-            {language === "el" ? "Γ.Ε.ΜΗ." : "G.E.MI."} {company.gemi}
-            {" · "}
-            {language === "el" ? "Α.Φ.Μ." : "VAT"} {company.vat}
-          </p>
-        </div>
-        <nav>
-          {legalLinks.map((item) => (
-            <Link href={`${root}/${item.type}`} key={item.type}>{item.label}</Link>
-          ))}
-        </nav>
-        <div>
-          <span>© 2026 ENCOMM</span>
-          <span>{language === "el" ? "Με την υπογραφή της ENCOMM" : "Powered by ENCOMM"}</span>
-        </div>
-        <b aria-hidden="true">{language === "el" ? "ΝΟΜΙΚΑ" : "LEGAL"}</b>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

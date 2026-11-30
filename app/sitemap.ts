@@ -32,6 +32,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
         alternates: { languages: languageAlternates() },
       },
       {
+        url: `${company.url}/${language}/architect`,
+        lastModified: now,
+        changeFrequency: "monthly",
+        priority: 0.95,
+        alternates: { languages: languageAlternates("/architect") },
+      },
+      {
+        url: `${company.url}/${language}/projects`,
+        lastModified: now,
+        changeFrequency: "monthly",
+        priority: 0.8,
+        alternates: { languages: languageAlternates("/projects") },
+      },
+      {
+        url: `${company.url}/${language}/sitemap`,
+        lastModified: now,
+        changeFrequency: "monthly",
+        priority: 0.3,
+        alternates: { languages: languageAlternates("/sitemap") },
+      },
+      {
         url: `${company.url}/${language}/about`,
         lastModified: now,
         changeFrequency: "monthly",
